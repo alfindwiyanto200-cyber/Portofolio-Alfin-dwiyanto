@@ -6,7 +6,7 @@ import useScrollReveal from '../hooks/useScrollReveal';
 
 /**
  * Right-column editorial order:
- *   [Hero image] → [Rich text block] → [3-column grid] → [Remaining images stacked]
+ *   [Hero image] → [Text block 1] → [3-column grid] → [Text block 2] → [Remaining images stacked]
  */
 
 export default function ProjectDetail() {
@@ -35,6 +35,7 @@ export default function ProjectDetail() {
   const locationText = project.locationYear.replace(/\s*©\s*\d{4}/, '').trim();
 
   const paragraphs = project.description ? project.description.split('\n\n') : [];
+  const secondaryParagraphs = project.descriptionSecondary ? project.descriptionSecondary.split('\n\n') : [];
   const [heroImage, ...restImages] = project.images;
   const gridImages = restImages.slice(0, 3);
   const remainingImages = restImages.slice(3);
@@ -136,9 +137,20 @@ export default function ProjectDetail() {
             </div>
           )}
 
-          {/* 4. Remaining images — stacked */}
+          {/* 4. Second text block */}
+          {secondaryParagraphs.length > 0 && (
+            <div className="max-w-3xl reveal fade-up" style={{ padding: '40px 0' }}>
+              {secondaryParagraphs.map((para, i) => (
+                <p key={i} className="text-base lg:text-lg text-zinc-300 leading-relaxed mb-6 last:mb-0">
+                  {para}
+                </p>
+              ))}
+            </div>
+          )}
+
+          {/* 5. Remaining images — stacked */}
           {remainingImages.length > 0 && (
-            <div className="mt-10 space-y-10">
+            <div className={`space-y-10 ${secondaryParagraphs.length === 0 ? 'mt-10' : ''}`}>
               {remainingImages.map((img, i) => (
                 <div key={i} className="w-full reveal fade-up">
                   <img
