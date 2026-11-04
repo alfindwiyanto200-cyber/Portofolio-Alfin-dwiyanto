@@ -4,6 +4,36 @@ import Header from '../components/Header';
 import { PROJECT_DATA } from '../data/projects';
 import useScrollReveal from '../hooks/useScrollReveal';
 
+/**
+ * Builds an interleaved editorial sequence of text + image blocks:
+ *   [Text 1] → [Full image] → [Text 2] → [2-col grid] → [Text 3] → [Full image] → [2-col grid] ...
+ * Remaining paragraphs/images continue the same alternating rhythm.
+ */
+function buildBlocks(paragraphs, images) {
+  const blocks = [];
+  let p = 0;
+  let i = 0;
+  let step = 0;
+
+  while (p < paragraphs.length || i < images.length) {
+    if (p < paragraphs.length) {
+      blocks.push({ type: 'text', content: paragraphs[p++] });
+    }
+    if (i < images.length) {
+      const remaining = images.length - i;
+      if (step % 2 === 0 || remaining === 1) {
+        blocks.push({ type: 'full', images: [images[i]], start: i });
+        i += 1;
+      } else {
+        blocks.push({ type: 'grid', images: images.slice(i, i + 2), start: i });
+        i += 2;
+      }
+    }
+    step++;
+  }
+  return blocks;
+}
+
 export default function ProjectDetail() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -14,7 +44,7 @@ export default function ProjectDetail() {
     const searchParams = new URLSearchParams(location.search);
     const id = searchParams.get('id');
     const data = PROJECT_DATA[id];
-    
+
     if (data) {
       setProject(data);
     } else {
@@ -29,103 +59,32 @@ export default function ProjectDetail() {
   const year = yearMatch ? yearMatch[1] : '';
   const locationText = project.locationYear.replace(/\s*©\s*\d{4}/, '').trim();
 
-  // Split description into paragraphs
-  const descriptionParagraphs = project.description
-    ? project.description.split('\n\n')
-    : [];
+  const paragraphs = project.description ? project.description.split('\n\n') : [];
+  const blocks = buildBlocks(paragraphs, project.images);
+  const hasLiveLink = project.liveLink && project.liveLink !== '#';
 
   return (
-    <div className="bg-black min-h-screen">
-      {/* Header */}
+    <div className="bg-black text-white min-h-screen">
       <Header dark />
 
-      {/* Mobile Layout (stacked) */}
-      <div className="block md:hidden px-6 pb-16">
-        {/* Title */}
-        <h1 className="text-4xl sm:text-5xl font-bold text-white uppercase tracking-tight leading-[1.1] mb-10 reveal">
-          {project.title}
-        </h1>
+      {/* 2-column wrapper: flex + align-items: flex-start (required for sticky) */}
+      <div className="flex flex-col md:flex-row md:items-start">
 
-        {/* Meta Info */}
-        <div className="space-y-6 mb-12 reveal fade-left">
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 mb-1">Role / Services</p>
-            <p className="text-sm text-zinc-300">{project.role}</p>
-          </div>
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 mb-1">Location</p>
-            <p className="text-sm text-zinc-300">{locationText}</p>
-          </div>
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 mb-1">Year</p>
-            <p className="text-sm text-zinc-300">{year}</p>
-          </div>
-          {project.liveLink && project.liveLink !== '#' && (
-            <a
-              href={project.liveLink}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-white border border-zinc-700 rounded-full px-5 py-2 hover:bg-zinc-800 transition-colors mt-2"
-            >
-              Live Site
-              <svg className="w-3 h-3 transform rotate-45" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                <path d="M5 19L19 5M19 5H5M19 5V19"></path>
-              </svg>
-            </a>
-          )}
-        </div>
-
-        {/* Description — Para 1 above images */}
-        {descriptionParagraphs[0] && (
-          <div className="mb-10 reveal fade-up">
-            <p className="text-base text-zinc-400 leading-relaxed">
-              {descriptionParagraphs[0]}
-            </p>
-          </div>
-        )}
-
-        {/* Images — 2-col grid on mobile too */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
-          {project.images.map((img, i) => {
-            const isOdd = project.images.length % 2 !== 0;
-            const isFirst = i === 0;
-            const spanFull = isOdd && isFirst;
-            return (
-              <div
-                key={i}
-                style={spanFull ? { gridColumn: '1 / -1' } : {}}
-                className="reveal fade-up"
-              >
-                <img
-                  src={img}
-                  className="w-full h-auto object-cover rounded-md"
-                  alt={`${project.title} ${i + 1}`}
-                />
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Description — Para 2 below images */}
-        {descriptionParagraphs[1] && (
-          <div className="mt-10 reveal fade-up">
-            <p className="text-base text-zinc-400 leading-relaxed">
-              {descriptionParagraphs[1]}
-            </p>
-          </div>
-        )}
-      </div>
-
-      {/* Desktop Layout (split-screen) */}
-      <div className="hidden md:flex min-h-[calc(100vh-120px)]">
         {/* LEFT COLUMN — Sticky Sidebar */}
-        <div className="w-[35%] sticky top-0 h-screen overflow-y-hidden px-12 lg:px-16 flex flex-col justify-center">
-          <div className="reveal fade-left">
-            <h1 className="text-5xl lg:text-7xl xl:text-8xl font-bold text-white uppercase tracking-tight leading-[1.05] mb-14">
+        <aside className="w-full md:w-[35%] md:sticky md:top-0 md:h-screen md:overflow-y-auto md:border-r md:border-zinc-800 flex flex-col px-6 md:px-10 lg:px-12 pb-12 md:py-10">
+          <div className="md:my-auto">
+            <h1
+              className="font-bold text-white uppercase tracking-tight leading-[1.05] mb-10 md:mb-12"
+              style={{
+                fontSize: 'clamp(2.25rem, 3.6vw, 5.5rem)',
+                wordWrap: 'break-word',
+                overflowWrap: 'anywhere',
+              }}
+            >
               {project.title}
             </h1>
 
-            <div className="space-y-7">
+            <div className="space-y-6">
               <div>
                 <p className="text-[10px] uppercase tracking-[0.25em] text-zinc-500 mb-1.5 font-medium">Role / Services</p>
                 <p className="text-sm text-zinc-300 leading-relaxed">{project.role}</p>
@@ -140,7 +99,7 @@ export default function ProjectDetail() {
               </div>
             </div>
 
-            {project.liveLink && project.liveLink !== '#' && (
+            {hasLiveLink && (
               <a
                 href={project.liveLink}
                 target="_blank"
@@ -154,56 +113,56 @@ export default function ProjectDetail() {
               </a>
             )}
           </div>
-        </div>
+        </aside>
 
-        {/* RIGHT COLUMN — Scrollable Content */}
-        <div className="w-[65%] overflow-y-auto" style={{ padding: '40px 60px' }}>
-
-          {/* Para 1 — Above gallery */}
-          {descriptionParagraphs[0] && (
-            <div className="mb-12 max-w-2xl reveal fade-up">
-              <p className="text-base lg:text-lg text-zinc-400 leading-relaxed">
-                {descriptionParagraphs[0]}
-              </p>
-            </div>
-          )}
-
-          {/* Image Grid — 2-col editorial layout */}
-          <div
-            className="reveal fade-up"
-            style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '24px' }}
-          >
-            {project.images.map((img, i) => {
-              const isOdd = project.images.length % 2 !== 0;
-              const isFirst = i === 0;
-              const spanFull = isOdd && isFirst;
+        {/* RIGHT COLUMN — natural height, scrolls with the page */}
+        <main className="w-full md:w-[65%] px-6 py-10 md:px-[60px] md:py-[40px]">
+          {blocks.map((block, idx) => {
+            if (block.type === 'text') {
               return (
-                <div
-                  key={i}
-                  style={spanFull ? { gridColumn: '1 / -1', maxWidth: '85%', margin: '0 auto', width: '100%' } : {}}
+                <p
+                  key={idx}
+                  className="max-w-2xl text-base lg:text-lg text-zinc-300 leading-relaxed my-12 md:my-16 first:mt-0 reveal fade-up"
                 >
+                  {block.content}
+                </p>
+              );
+            }
+
+            if (block.type === 'full') {
+              return (
+                <div key={idx} className="w-full my-12 md:my-16 reveal fade-up">
                   <img
-                    src={img}
-                    className="w-full h-auto object-cover rounded-md"
-                    alt={`${project.title} ${i + 1}`}
+                    src={block.images[0]}
+                    alt={`${project.title} ${block.start + 1}`}
+                    className="block w-full h-auto mx-auto rounded-sm"
+                    style={{ maxWidth: '90%' }}
                   />
                 </div>
               );
-            })}
-          </div>
+            }
 
-          {/* Para 2 — Below gallery */}
-          {descriptionParagraphs[1] && (
-            <div className="mt-14 max-w-2xl reveal fade-up">
-              <p className="text-base lg:text-lg text-zinc-400 leading-relaxed">
-                {descriptionParagraphs[1]}
-              </p>
-            </div>
-          )}
+            // 2-column grid
+            return (
+              <div
+                key={idx}
+                className="my-12 md:my-16 reveal fade-up"
+                style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '24px' }}
+              >
+                {block.images.map((img, j) => (
+                  <img
+                    key={j}
+                    src={img}
+                    alt={`${project.title} ${block.start + j + 1}`}
+                    className="w-full aspect-[4/5] object-cover rounded-sm"
+                  />
+                ))}
+              </div>
+            );
+          })}
 
-          {/* Bottom spacer */}
-          <div className="h-20"></div>
-        </div>
+          <div className="h-16"></div>
+        </main>
       </div>
     </div>
   );

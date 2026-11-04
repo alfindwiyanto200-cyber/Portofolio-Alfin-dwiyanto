@@ -12,7 +12,7 @@ import About from './pages/About';
 function App() {
   return (
     <TransitionCurtain>
-      <div className="antialiased bg-white text-dennis-dark min-h-screen flex flex-col relative overflow-hidden">
+      <div className="antialiased bg-white text-dennis-dark min-h-screen flex flex-col relative overflow-x-clip">
         <StickyMenuButton />
         <MenuOverlay />
         
