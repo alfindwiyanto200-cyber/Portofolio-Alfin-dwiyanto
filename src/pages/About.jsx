@@ -20,13 +20,13 @@ export default function About() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
             <div className="md:col-span-5 reveal fade-left">
               <p className="text-lg md:text-xl leading-relaxed text-zinc-700 mb-6">
-                Saya <strong>Alfin Dwiyanto</strong>, seorang Graphic Designer dengan pengalaman lebih dari 5 tahun dalam menciptakan solusi visual yang kreatif, fungsional, dan berorientasi pada tujuan bisnis. Saya memiliki pengalaman mengerjakan berbagai kebutuhan desain, mulai dari branding, brand identity, social media, digital marketing assets, hingga UI visual untuk berbagai perusahaan dan klien dari beragam industri.
+                Saya <strong>Alfin Dwiyanto</strong>, seorang spesialis di bidang Branding dan Digital Marketing dengan pengalaman lebih dari 5 tahun menciptakan ekosistem visual yang fungsional dan berorientasi pada hasil bisnis.
               </p>
               <p className="text-lg md:text-xl leading-relaxed text-zinc-700 mb-6">
-                Seiring berkembangnya dunia digital, saat ini saya juga sedang memperdalam Front-End Development dan Vibe Coding untuk menggabungkan kemampuan desain dengan implementasi web yang modern. Saya telah merancang dan membangun website untuk beberapa perusahaan, dengan fokus pada tampilan yang responsif, pengalaman pengguna (UI/UX) yang optimal, serta performa yang baik.
+                Menggabungkan estetika desain grafis dengan logika sistem, saya merancang dan membangun solusi digital end-to-end—mulai dari identitas brand yang kuat hingga pengembangan sistem berbasis web yang modern. Fokus saya adalah mengintegrasikan antarmuka (UI/UX) yang responsif dengan fungsionalitas sistem untuk mengoptimalkan operasional dan akuisisi pelanggan.
               </p>
               <p className="text-lg md:text-xl leading-relaxed text-zinc-500 italic">
-                Saya percaya bahwa desain bukan hanya tentang estetika, tetapi juga tentang bagaimana sebuah produk mampu menyampaikan pesan, membangun kepercayaan, dan memberikan pengalaman terbaik bagi pengguna.
+                Bagi saya, desain yang sukses bukan sekadar visual yang indah, melainkan alat strategis yang mampu menyampaikan pesan, menyelesaikan masalah teknis, dan memberikan pengalaman digital terbaik bagi pengguna.
               </p>
             </div>
             <div className="md:col-span-7 reveal fade-right">
