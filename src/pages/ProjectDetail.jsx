@@ -5,34 +5,9 @@ import { PROJECT_DATA } from '../data/projects';
 import useScrollReveal from '../hooks/useScrollReveal';
 
 /**
- * Builds an interleaved editorial sequence of text + image blocks:
- *   [Text 1] → [Full image] → [Text 2] → [2-col grid] → [Text 3] → [Full image] → [2-col grid] ...
- * Remaining paragraphs/images continue the same alternating rhythm.
+ * Right-column editorial order:
+ *   [Hero image] → [Rich text block] → [3-column grid] → [Remaining images stacked]
  */
-function buildBlocks(paragraphs, images) {
-  const blocks = [];
-  let p = 0;
-  let i = 0;
-  let step = 0;
-
-  while (p < paragraphs.length || i < images.length) {
-    if (p < paragraphs.length) {
-      blocks.push({ type: 'text', content: paragraphs[p++] });
-    }
-    if (i < images.length) {
-      const remaining = images.length - i;
-      if (step % 2 === 0 || remaining === 1) {
-        blocks.push({ type: 'full', images: [images[i]], start: i });
-        i += 1;
-      } else {
-        blocks.push({ type: 'grid', images: images.slice(i, i + 2), start: i });
-        i += 2;
-      }
-    }
-    step++;
-  }
-  return blocks;
-}
 
 export default function ProjectDetail() {
   const location = useLocation();
@@ -60,7 +35,9 @@ export default function ProjectDetail() {
   const locationText = project.locationYear.replace(/\s*©\s*\d{4}/, '').trim();
 
   const paragraphs = project.description ? project.description.split('\n\n') : [];
-  const blocks = buildBlocks(paragraphs, project.images);
+  const [heroImage, ...restImages] = project.images;
+  const gridImages = restImages.slice(0, 3);
+  const remainingImages = restImages.slice(3);
   const hasLiveLink = project.liveLink && project.liveLink !== '#';
 
   return (
@@ -117,49 +94,62 @@ export default function ProjectDetail() {
 
         {/* RIGHT COLUMN — natural height, scrolls with the page */}
         <main className="w-full md:w-[65%] px-6 py-10 md:px-[60px] md:py-[40px]">
-          {blocks.map((block, idx) => {
-            if (block.type === 'text') {
-              return (
-                <p
-                  key={idx}
-                  className="max-w-2xl text-base lg:text-lg text-zinc-300 leading-relaxed my-12 md:my-16 first:mt-0 reveal fade-up"
-                >
-                  {block.content}
-                </p>
-              );
-            }
 
-            if (block.type === 'full') {
-              return (
-                <div key={idx} className="w-full my-12 md:my-16 reveal fade-up">
+          {/* 1. Hero image */}
+          {heroImage && (
+            <div className="w-full reveal fade-up">
+              <img
+                src={heroImage}
+                alt={`${project.title} hero`}
+                className="block w-full h-auto rounded-sm"
+                style={{ maxWidth: '100%' }}
+              />
+            </div>
+          )}
+
+          {/* 2. Rich text block */}
+          {paragraphs.length > 0 && (
+            <div className="max-w-3xl reveal fade-up" style={{ padding: '40px 0' }}>
+              {paragraphs.map((para, i) => (
+                <p key={i} className="text-base lg:text-lg text-zinc-300 leading-relaxed mb-6 last:mb-0">
+                  {para}
+                </p>
+              ))}
+            </div>
+          )}
+
+          {/* 3. 3-column grid */}
+          {gridImages.length > 0 && (
+            <div
+              className="reveal fade-up"
+              style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}
+            >
+              {gridImages.map((img, i) => (
+                <img
+                  key={i}
+                  src={img}
+                  alt={`${project.title} ${i + 2}`}
+                  style={{ width: '100%', aspectRatio: '4 / 5', objectFit: 'cover' }}
+                  className="rounded-sm"
+                />
+              ))}
+            </div>
+          )}
+
+          {/* 4. Remaining images — stacked */}
+          {remainingImages.length > 0 && (
+            <div className="mt-10 space-y-10">
+              {remainingImages.map((img, i) => (
+                <div key={i} className="w-full reveal fade-up">
                   <img
-                    src={block.images[0]}
-                    alt={`${project.title} ${block.start + 1}`}
-                    className="block w-full h-auto mx-auto rounded-sm"
-                    style={{ maxWidth: '90%' }}
+                    src={img}
+                    alt={`${project.title} ${i + 5}`}
+                    className="block w-full h-auto rounded-sm"
                   />
                 </div>
-              );
-            }
-
-            // 2-column grid
-            return (
-              <div
-                key={idx}
-                className="my-12 md:my-16 reveal fade-up"
-                style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '24px' }}
-              >
-                {block.images.map((img, j) => (
-                  <img
-                    key={j}
-                    src={img}
-                    alt={`${project.title} ${block.start + j + 1}`}
-                    className="w-full aspect-[4/5] object-cover rounded-sm"
-                  />
-                ))}
-              </div>
-            );
-          })}
+              ))}
+            </div>
+          )}
 
           <div className="h-16"></div>
         </main>
