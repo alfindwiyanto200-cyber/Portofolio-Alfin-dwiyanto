@@ -56,7 +56,7 @@ export default function Home() {
       <section className="py-32 md:py-60 px-8 bg-white" data-purpose="intro-about" id="about">
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
           <div className="md:col-span-8 reveal fade-left">
-            <h2 className="text-3xl md:text-5xl leading-tight font-normal text-dennis-dark text-justify">
+            <h2 className="text-2xl md:text-4xl leading-tight font-normal text-dennis-dark text-justify">
               Memadukan keahlian Digital Marketing dan Brand Identity dengan kemampuan Web Development. Saya tidak hanya merancang visual yang memukau, tetapi juga membangun sistem digital terintegrasi untuk mendukung efisiensi operasional dan pertumbuhan perusahaan.
             </h2>
           </div>
