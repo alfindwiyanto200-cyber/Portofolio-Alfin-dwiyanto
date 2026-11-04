@@ -75,29 +75,45 @@ export default function ProjectDetail() {
           )}
         </div>
 
-        {/* Description */}
-        {descriptionParagraphs.length > 0 && (
-          <div className="mb-12 reveal fade-up">
-            {descriptionParagraphs.map((para, i) => (
-              <p key={i} className="text-base text-zinc-400 leading-relaxed mb-5 last:mb-0">
-                {para}
-              </p>
-            ))}
+        {/* Description — Para 1 above images */}
+        {descriptionParagraphs[0] && (
+          <div className="mb-10 reveal fade-up">
+            <p className="text-base text-zinc-400 leading-relaxed">
+              {descriptionParagraphs[0]}
+            </p>
           </div>
         )}
 
-        {/* Images */}
-        <div className="space-y-6">
-          {project.images.map((img, i) => (
-            <div key={i} className="w-full reveal fade-up">
-              <img
-                src={img}
-                className="w-full h-auto object-cover rounded-md"
-                alt={`${project.title} ${i + 1}`}
-              />
-            </div>
-          ))}
+        {/* Images — 2-col grid on mobile too */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
+          {project.images.map((img, i) => {
+            const isOdd = project.images.length % 2 !== 0;
+            const isFirst = i === 0;
+            const spanFull = isOdd && isFirst;
+            return (
+              <div
+                key={i}
+                style={spanFull ? { gridColumn: '1 / -1' } : {}}
+                className="reveal fade-up"
+              >
+                <img
+                  src={img}
+                  className="w-full h-auto object-cover rounded-md"
+                  alt={`${project.title} ${i + 1}`}
+                />
+              </div>
+            );
+          })}
         </div>
+
+        {/* Description — Para 2 below images */}
+        {descriptionParagraphs[1] && (
+          <div className="mt-10 reveal fade-up">
+            <p className="text-base text-zinc-400 leading-relaxed">
+              {descriptionParagraphs[1]}
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Desktop Layout (split-screen) */}
@@ -141,30 +157,49 @@ export default function ProjectDetail() {
         </div>
 
         {/* RIGHT COLUMN — Scrollable Content */}
-        <div className="w-[65%] overflow-y-auto pr-12 lg:pr-20 pl-8 py-8">
-          {/* Description */}
-          {descriptionParagraphs.length > 0 && (
-            <div className="mb-14 max-w-2xl reveal fade-up">
-              {descriptionParagraphs.map((para, i) => (
-                <p key={i} className="text-base lg:text-lg text-zinc-400 leading-relaxed mb-5 last:mb-0">
-                  {para}
-                </p>
-              ))}
+        <div className="w-[65%] overflow-y-auto" style={{ padding: '40px 60px' }}>
+
+          {/* Para 1 — Above gallery */}
+          {descriptionParagraphs[0] && (
+            <div className="mb-12 max-w-2xl reveal fade-up">
+              <p className="text-base lg:text-lg text-zinc-400 leading-relaxed">
+                {descriptionParagraphs[0]}
+              </p>
             </div>
           )}
 
-          {/* Images — Vertical Stack */}
-          <div className="space-y-8">
-            {project.images.map((img, i) => (
-              <div key={i} className="w-full reveal fade-up">
-                <img
-                  src={img}
-                  className="w-full h-auto object-cover rounded-md"
-                  alt={`${project.title} ${i + 1}`}
-                />
-              </div>
-            ))}
+          {/* Image Grid — 2-col editorial layout */}
+          <div
+            className="reveal fade-up"
+            style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '24px' }}
+          >
+            {project.images.map((img, i) => {
+              const isOdd = project.images.length % 2 !== 0;
+              const isFirst = i === 0;
+              const spanFull = isOdd && isFirst;
+              return (
+                <div
+                  key={i}
+                  style={spanFull ? { gridColumn: '1 / -1', maxWidth: '85%', margin: '0 auto', width: '100%' } : {}}
+                >
+                  <img
+                    src={img}
+                    className="w-full h-auto object-cover rounded-md"
+                    alt={`${project.title} ${i + 1}`}
+                  />
+                </div>
+              );
+            })}
           </div>
+
+          {/* Para 2 — Below gallery */}
+          {descriptionParagraphs[1] && (
+            <div className="mt-14 max-w-2xl reveal fade-up">
+              <p className="text-base lg:text-lg text-zinc-400 leading-relaxed">
+                {descriptionParagraphs[1]}
+              </p>
+            </div>
+          )}
 
           {/* Bottom spacer */}
           <div className="h-20"></div>
