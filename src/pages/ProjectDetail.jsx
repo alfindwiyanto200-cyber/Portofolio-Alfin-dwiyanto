@@ -29,13 +29,14 @@ export default function ProjectDetail() {
 
   if (!project) return null;
 
-  // Parse locationYear to extract location and year separately
-  const yearMatch = project.locationYear.match(/©\s*(\d{4})/);
-  const year = yearMatch ? yearMatch[1] : '';
-  const locationText = project.locationYear.replace(/\s*©\s*\d{4}/, '').trim();
+  const year = project.year || '';
+  const locationText = project.location || '';
 
-  const paragraphs = project.description ? project.description.split('\n\n') : [];
-  const secondaryParagraphs = project.descriptionSecondary ? project.descriptionSecondary.split('\n\n') : [];
+  // Paragraphs are separated by a blank line (as typed in the CMS)
+  const toParagraphs = (text) =>
+    (text || '').split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+  const paragraphs = toParagraphs(project.description);
+  const secondaryParagraphs = toParagraphs(project.descriptionSecondary);
   const [heroImage, ...restImages] = project.images;
   const gridImages = restImages.slice(0, 3);
   const remainingImages = restImages.slice(3);

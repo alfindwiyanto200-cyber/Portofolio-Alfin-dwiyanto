@@ -2,30 +2,19 @@ import { useState } from 'react';
 import TransitionLink from '../components/TransitionLink';
 import Header from '../components/Header';
 import useScrollReveal from '../hooks/useScrollReveal';
-import { PROJECT_DATA } from '../data/projects';
+import { PROJECTS } from '../data/projects';
 
 export default function Work() {
   const [activeFilter, setActiveFilter] = useState('all');
   useScrollReveal([activeFilter]);
 
-  const workItems = [
-    { id: 'serasasejiwa', location: 'Indonesia', year: '2025' },
-    { id: 'hithat',             location: 'Bandung, Indonesia', year: '2026' },
-    { id: 'rujack',             location: 'Garut, Indonesia',   year: '2026' },
-    { id: 'diameter-coffee',    location: 'Bandung, Indonesia', year: '2026' },
-    { id: 'bakmi-ponyo',        location: 'Bandung, Indonesia', year: '2026' },
-    { id: 'jaket-kulit-garut',  location: 'Garut, Indonesia',   year: '2026' },
-    { id: 'bittersweet',        location: 'Bandung, Indonesia', year: '2026' },
-    { id: 'warung-katenjo',     location: 'Garut, Indonesia',   year: '2026' },
-    { id: 'machain',            location: 'Indonesia', year: '2023' }
-  ];
+  // Order and content come from the CMS (src/data/projects.json)
+  const designCount = PROJECTS.filter((p) => p.category === 'design').length;
+  const fotoCount   = PROJECTS.filter((p) => p.category === 'foto-produk').length;
 
-  const designCount = workItems.filter(({ id }) => PROJECT_DATA[id]?.category === 'design').length;
-  const fotoCount   = workItems.filter(({ id }) => PROJECT_DATA[id]?.category === 'foto-produk').length;
-
-  const filtered = workItems.filter(({ id }) => {
+  const filtered = PROJECTS.filter((p) => {
     if (activeFilter === 'all') return true;
-    return PROJECT_DATA[id]?.category === activeFilter;
+    return p.category === activeFilter;
   });
 
   return (
@@ -82,9 +71,8 @@ export default function Work() {
       </div>
 
       <div className="flex flex-col w-full px-8 md:px-20 lg:px-32">
-        {filtered.map(({ id, location, year }) => {
-          const project = PROJECT_DATA[id];
-          if (!project) return null;
+        {filtered.map((project) => {
+          const { id, location, year } = project;
           return (
             <TransitionLink key={id} to={`/project?id=${id}`} className="group grid grid-cols-12 px-4 md:px-8 py-8 md:py-12 border-b border-zinc-200 items-center hover:bg-zinc-50 transition-colors reveal">
               <div className="col-span-12 md:col-span-5 mb-4 md:mb-0 text-4xl md:text-[3.25rem] font-normal md:group-hover:translate-x-6 transition-transform duration-500">{project.title}</div>
