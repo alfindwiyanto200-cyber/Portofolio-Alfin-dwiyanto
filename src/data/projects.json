@@ -1,6 +1,23 @@
 {
   "projects": [
     {
+      "id": "website-dug-press",
+      "title": "Website DUG Press",
+      "category": "design",
+      "role": "web site",
+      "credits": "Design: ALFIN DWIYANTO",
+      "location": "bandung, Indonesia",
+      "year": "2026",
+      "liveLink": "https://www.dugpress.com/",
+      "description": "DUG Press membutuhkan website yang bisa menampilkan katalog karya dan terbitan sekaligus memudahkan tim mengelola konten tanpa bergantung pada developer. Sebelumnya, pengumpulan karya dan pembuatan artikel dilakukan secara manual, sehingga prosesnya lambat dan rentan tercecer. Proyek ini dibuat untuk menjawab kebutuhan tersebut.\n\nTujuan Proyek\nMenyediakan alur upload karya yang sederhana dan terstruktur.\nMemastikan admin langsung mengetahui setiap karya baru yang masuk.\nMenghadirkan CMS artikel yang mudah dipakai oleh admin non-teknis.\nMembangun fondasi SEO agar konten DUG Press mudah ditemukan di mesin pencari.",
+      "descriptionSecondary": "Fitur Utama\n\n1. Upload Karya\nKontributor dapat mengunggah karya melalui formulir yang sudah divalidasi, termasuk format dan ukuran file. Setiap karya yang masuk berstatus pending sampai admin meninjau dan menyetujuinya.\n\n2. Notifikasi Email ke Admin\nSetiap kali ada karya baru, sistem otomatis mengirim email ke admin. Isi email memuat judul karya, nama kontributor, dan tautan langsung ke halaman review, sehingga admin dapat bertindak lebih cepat.\n\n3. CMS Artikel\nAdmin dapat menulis, menyunting, dan menerbitkan artikel dari satu dashboard. Fitur yang tersedia meliputi:\n\nEditor teks kaya dengan pratinjau langsung\nStatus draf dan terbit, serta penjadwalan publikasi\nPengelolaan kategori dan tag\nUnggah gambar dengan kolom alt text\nPembuatan tautan (slug) otomatis dari judul, yang tetap bisa diubah\n\n4. Fondasi SEO\n\nURL yang bersih dan deskriptif untuk setiap artikel dan karya\nKolom meta title dan meta description yang bisa diisi admin\nStruktur heading (H1–H3) yang konsisten\nTag Open Graph untuk tampilan yang rapi saat dibagikan di media sosial\nSitemap XML dan skema Article agar mesin pencari memahami konten\nGambar yang dioptimalkan untuk menjaga kecepatan halaman",
+      "images": [
+        "/uploads/website-dug-press/1797131610069-1.webp",
+        "/uploads/website-dug-press/1797131610069-2.mp4",
+        "/uploads/website-dug-press/1797131610069-3.mp4"
+      ]
+    },
+    {
       "id": "serasasejiwa",
       "title": "SERASASEJIWA",
       "category": "design",
