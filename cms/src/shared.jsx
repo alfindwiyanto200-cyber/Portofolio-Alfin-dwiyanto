@@ -11,10 +11,13 @@ export function clearImageCache(paths) {
   for (const p of paths) imageCache.delete(p);
 }
 
-export function RepoImage({ path, previewUrl, alt = '', className = '' }) {
+export const isVideoPath = (p) => /\.(mp4|webm|mov)(\?.*)?$/i.test(p || '');
+
+export function RepoImage({ path, previewUrl, isVideo, alt = '', className = '' }) {
   const gh = useGitHub();
   const [src, setSrc] = useState(previewUrl || null);
   const [failed, setFailed] = useState(false);
+  const video = Boolean(isVideo || isVideoPath(path));
 
   useEffect(() => {
     if (previewUrl) { setSrc(previewUrl); return; }
@@ -22,7 +25,13 @@ export function RepoImage({ path, previewUrl, alt = '', className = '' }) {
     let alive = true;
     setFailed(false);
     if (!imageCache.has(path)) {
-      imageCache.set(path, gh.fetchImage(path).then((b) => URL.createObjectURL(b)));
+      imageCache.set(
+        path,
+        gh.fetchImage(path).then((b) => {
+          const typed = video && !b.type ? new Blob([b], { type: 'video/mp4' }) : b;
+          return URL.createObjectURL(typed);
+        })
+      );
     }
     imageCache.get(path)
       .then((url) => alive && setSrc(url))
@@ -31,10 +40,22 @@ export function RepoImage({ path, previewUrl, alt = '', className = '' }) {
         if (alive) setFailed(true);
       });
     return () => { alive = false; };
-  }, [path, previewUrl, gh]);
+  }, [path, previewUrl, gh, video]);
 
   if (failed) return <div className={`img-fallback ${className}`} title={path}>?</div>;
   if (!src) return <div className={`img-loading ${className}`} />;
+  if (video) {
+    return (
+      <video
+        src={src}
+        autoPlay
+        loop
+        muted
+        playsInline
+        className={className}
+      />
+    );
+  }
   return <img src={src} alt={alt} className={className} draggable={false} />;
 }
 

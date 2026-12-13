@@ -76,7 +76,7 @@ export default function ProjectList({ projects, busy, onNew, onEdit, onDelete, o
                 <div className="info">
                   <strong>{p.title}</strong>
                   <span className="muted small">
-                    {categoryLabel(p.category, CATEGORIES)} · {p.location || '-'} · {p.year || '-'} · {p.images?.length || 0} gambar
+                    {categoryLabel(p.category, CATEGORIES)} · {p.location || '-'} · {p.year || '-'} · {p.images?.length || 0} media
                   </span>
                 </div>
                 <div className="actions">

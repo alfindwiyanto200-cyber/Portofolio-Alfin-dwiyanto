@@ -4,6 +4,26 @@ import Header from '../components/Header';
 import { PROJECT_DATA } from '../data/projects';
 import useScrollReveal from '../hooks/useScrollReveal';
 
+const isVideo = (src) => /\.(mp4|webm|mov)(\?.*)?$/i.test(src || '');
+
+function MediaItem({ src, alt, className = '', style }) {
+  if (isVideo(src)) {
+    return (
+      <video
+        src={src}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        className={className}
+        style={style}
+      />
+    );
+  }
+  return <img src={src} alt={alt} className={className} style={style} />;
+}
+
 /**
  * Right-column editorial order:
  *   [Hero image] → [Text block 1] → [3-column grid] → [Text block 2] → [Remaining images stacked]
@@ -97,10 +117,10 @@ export default function ProjectDetail() {
         {/* RIGHT COLUMN — natural height, scrolls with the page */}
         <main className="w-full md:w-[65%] px-6 py-10 md:px-[60px] md:py-[40px]">
 
-          {/* 1. Hero image */}
+          {/* 1. Hero image / video */}
           {heroImage && (
             <div className="w-full reveal fade-up">
-              <img
+              <MediaItem
                 src={heroImage}
                 alt={`${project.title} hero`}
                 className="block w-full h-auto rounded-sm"
@@ -127,7 +147,7 @@ export default function ProjectDetail() {
               style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}
             >
               {gridImages.map((img, i) => (
-                <img
+                <MediaItem
                   key={i}
                   src={img}
                   alt={`${project.title} ${i + 2}`}
@@ -149,12 +169,12 @@ export default function ProjectDetail() {
             </div>
           )}
 
-          {/* 5. Remaining images — stacked */}
+          {/* 5. Remaining images / videos — stacked */}
           {remainingImages.length > 0 && (
             <div className={`space-y-10 ${secondaryParagraphs.length === 0 ? 'mt-10' : ''}`}>
               {remainingImages.map((img, i) => (
                 <div key={i} className="w-full reveal fade-up">
-                  <img
+                  <MediaItem
                     src={img}
                     alt={`${project.title} ${i + 5}`}
                     className="block w-full h-auto rounded-sm"

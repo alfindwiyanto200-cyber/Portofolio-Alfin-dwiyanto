@@ -3,24 +3,39 @@ import { bytesToBase64 } from './github';
 const MAX_SIDE = 2400; // px, longest side after resize
 const QUALITY = 0.85;
 const MAX_INPUT_MB = 30;
+const MAX_VIDEO_MB = 25;
+
+export function isVideoFile(file) {
+  return (
+    file.type === 'video/mp4' ||
+    file.type === 'video/webm' ||
+    /\.(mp4|webm)$/i.test(file.name || '')
+  );
+}
+
+export function isSupportedMediaFile(file) {
+  return file.type.startsWith('image/') || isVideoFile(file);
+}
 
 /**
- * Prepares an image for upload.
+ * Prepares an image or short video for upload.
  * - JPG/PNG/WebP are resized (max 2400px) and converted to WebP to keep the site fast.
- * - GIF and SVG are uploaded as-is (to keep animation / vector).
- * Returns { base64, ext, previewUrl, sizeKB }.
+ * - GIF, SVG, and MP4/WebM videos are uploaded as-is.
+ * Returns { base64, ext, previewUrl, sizeKB, isVideo }.
  */
 export async function prepareImage(file) {
-  if (!file.type.startsWith('image/')) {
-    throw new Error(`${file.name} bukan file gambar.`);
+  const isVideo = isVideoFile(file);
+  if (!file.type.startsWith('image/') && !isVideo) {
+    throw new Error(`${file.name} bukan gambar atau video MP4/WebM.`);
   }
-  if (file.size > MAX_INPUT_MB * 1024 * 1024) {
-    throw new Error(`${file.name} terlalu besar (maks ${MAX_INPUT_MB} MB).`);
+  const maxMB = isVideo ? MAX_VIDEO_MB : MAX_INPUT_MB;
+  if (file.size > maxMB * 1024 * 1024) {
+    throw new Error(`${file.name} terlalu besar (maks ${maxMB} MB).`);
   }
 
-  const keepOriginal = file.type === 'image/gif' || file.type === 'image/svg+xml';
+  const keepOriginal = isVideo || file.type === 'image/gif' || file.type === 'image/svg+xml';
   let blob = file;
-  let ext = (file.name.split('.').pop() || 'img').toLowerCase();
+  let ext = (file.name.split('.').pop() || (isVideo ? 'mp4' : 'img')).toLowerCase();
 
   if (!keepOriginal) {
     const bitmap = await createImageBitmap(file);
@@ -44,5 +59,6 @@ export async function prepareImage(file) {
     ext,
     previewUrl: URL.createObjectURL(blob),
     sizeKB: Math.round(bytes.length / 1024),
+    isVideo,
   };
 }
