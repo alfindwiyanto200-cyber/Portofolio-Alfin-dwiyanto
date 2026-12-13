@@ -1,6 +1,24 @@
 {
   "projects": [
     {
+      "id": "passion-dental-care",
+      "title": "Passion Dental Care",
+      "category": "design",
+      "role": "Graphic Design, Influencer Marketing, dan Standarisasi Visual Brand Identity",
+      "credits": "Design: ALFIN DWIYANTO",
+      "location": "Bandung, indonesia",
+      "year": "2026",
+      "liveLink": "",
+      "description": "Passion Dental Care (PDC) adalah klinik gigi di Indonesia yang membutuhkan materi promosi yang konsisten di berbagai kanal, mulai dari katalog pasien hingga konten media sosial. Tanpa panduan visual yang jelas, setiap materi cenderung tampil berbeda dan sulit dikenali sebagai satu brand. Proyek ini dikerjakan untuk merapikan identitas visual PDC sekaligus memperluas jangkauan pasien melalui konten dan kolaborasi influencer.\n\nTujuan Proyek\nMenciptakan identitas visual PDC yang konsisten di setiap materi.\nMembuat materi promosi yang mudah dipahami pasien, termasuk katalog layanan.\nMenjangkau calon pasien baru melalui kolaborasi dengan influencer.\nMenyusun panduan standar visual agar tim dapat memproduksi materi secara mandiri.",
+      "descriptionSecondary": "Peran dan Cakupan Kerja\n\n1. Graphic Design\nMerancang materi promosi pasien, seperti katalog layanan, termasuk katalog behel (braces). Fokus desainnya adalah informasi yang jelas, hierarki visual yang rapi, dan tampilan yang tetap terasa profesional namun ramah bagi pasien.\n\n2. Influencer Marketing Specialist\nMenyusun strategi kolaborasi dengan influencer, mulai dari pemilihan kreator yang sesuai dengan audiens, penyusunan brief kampanye, hingga pemantauan hasil. Tujuannya agar konten yang dibuat influencer tetap sejalan dengan nilai dan pesan PDC.\n\n3. Standarisasi Visual Brand Identity\nBekerja bersama tim untuk menyusun standar visual, meliputi penggunaan logo, palet warna, tipografi, dan gaya foto. Standar ini didokumentasikan agar setiap materi yang dibuat tim, baik untuk cetak maupun digital, memiliki keseragaman.\n\nProses Pengerjaan\nRiset dan audit: Meninjau materi promosi yang sudah ada dan mengidentifikasi ketidakkonsistenan.\nPerancangan identitas: Menyusun panduan visual dan templat dasar.\nProduksi materi: Membuat katalog, materi digital, dan aset untuk kampanye.\nKolaborasi influencer: Menyusun brief, memilih kreator, dan mengkoordinasikan konten.\nEvaluasi: Memantau performa materi dan kampanye untuk perbaikan berikutnya.",
+      "images": [
+        "/uploads/passion-dental-care/1797144989257-1.webp",
+        "/uploads/passion-dental-care/1797144989257-2.webp",
+        "/uploads/passion-dental-care/1797144989257-3.webp",
+        "/uploads/passion-dental-care/1797144989257-4.webp"
+      ]
+    },
+    {
       "id": "website-dug-press",
       "title": "Website DUG Press",
       "category": "design",
